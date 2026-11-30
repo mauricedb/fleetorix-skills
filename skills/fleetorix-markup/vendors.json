@@ -1,0 +1,661 @@
+{
+  "products": [
+    {
+      "vendor": "Google",
+      "product": "Google Tag Manager",
+      "category": "analytics",
+      "urls": [
+        {
+          "path": "^\\/gtm\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "www.googletagmanager.com"
+          ],
+          "path": "^\\/ns\\.html$",
+          "elements": [
+            "iframe"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "['\"]gtm\\.start['\"]",
+        "googletagmanager\\.com\\/gtm\\.js"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "Google tag",
+      "category": "analytics",
+      "urls": [
+        {
+          "path": "^\\/gtag\\/js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bgtag\\(\\s*['\"]config['\"]"
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "product": "Meta Pixel",
+      "category": "marketing",
+      "urls": [
+        {
+          "path": "\\/fbevents\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "www.facebook.com"
+          ],
+          "path": "^\\/tr\\/?$",
+          "elements": [
+            "image"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bfbq\\(\\s*['\"]init['\"]"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "YouTube",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "www.youtube.com",
+            "youtube.com",
+            "m.youtube.com",
+            "www.youtube-nocookie.com",
+            "youtube-nocookie.com"
+          ],
+          "path": "^\\/embed\\/",
+          "elements": [
+            "iframe"
+          ]
+        },
+        {
+          "hosts": [
+            "www.youtube.com",
+            "youtube.com"
+          ],
+          "path": "^\\/iframe_api$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "Google Maps",
+      "category": "functional",
+      "urls": [
+        {
+          "hosts": [
+            "www.google.com",
+            "google.com"
+          ],
+          "path": "^\\/maps\\/embed",
+          "elements": [
+            "iframe"
+          ]
+        },
+        {
+          "hosts": [
+            "maps.google.com"
+          ],
+          "path": "^\\/maps",
+          "elements": [
+            "iframe"
+          ]
+        },
+        {
+          "hosts": [
+            "maps.googleapis.com"
+          ],
+          "path": "^\\/maps\\/api\\/js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Hotjar",
+      "product": "Hotjar",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "static.hotjar.com"
+          ],
+          "path": "^\\/c\\/hotjar-\\d+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\b_hjSettings\\b",
+        "static\\.hotjar\\.com\\/c\\/hotjar-"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "Google Analytics (analytics.js)",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "www.google-analytics.com",
+            "ssl.google-analytics.com"
+          ],
+          "path": "^\\/(analytics|ga)\\.js$"
+        }
+      ],
+      "inlineLoaders": [
+        "\\bga\\(\\s*['\"]create['\"]"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "Google Ads",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "www.googleadservices.com"
+          ],
+          "path": "^\\/pagead\\/conversion(_async)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "www.googleadservices.com"
+          ],
+          "path": "^\\/pagead\\/conversion\\/",
+          "elements": [
+            "image"
+          ]
+        },
+        {
+          "hosts": [
+            "googleads.g.doubleclick.net"
+          ],
+          "path": "^\\/pagead\\/viewthroughconversion\\/",
+          "elements": [
+            "image"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "Google AdSense",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "pagead2.googlesyndication.com"
+          ],
+          "path": "^\\/pagead\\/js\\/adsbygoogle\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Ahrefs",
+      "product": "Ahrefs Web Analytics",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "analytics.ahrefs.com"
+          ],
+          "path": "^\\/analytics\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "LinkedIn",
+      "product": "LinkedIn Insight Tag",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "snap.licdn.com"
+          ],
+          "path": "^\\/li\\.lms-analytics\\/insight\\.min\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "px.ads.linkedin.com"
+          ],
+          "path": "^\\/collect\\/?$",
+          "elements": [
+            "image"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\b_linkedin_partner_id\\b"
+      ]
+    },
+    {
+      "vendor": "TikTok",
+      "product": "TikTok Pixel",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "analytics.tiktok.com"
+          ],
+          "path": "^\\/i18n\\/pixel\\/events\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bttq\\.load\\("
+      ]
+    },
+    {
+      "vendor": "Pinterest",
+      "product": "Pinterest Tag",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "s.pinimg.com"
+          ],
+          "path": "^\\/ct\\/core\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "ct.pinterest.com"
+          ],
+          "path": "^\\/v3\\/?$",
+          "elements": [
+            "image"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bpintrk\\(\\s*['\"]load['\"]"
+      ]
+    },
+    {
+      "vendor": "Microsoft",
+      "product": "Microsoft Advertising UET",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "bat.bing.com"
+          ],
+          "path": "^\\/bat\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "bat.bing.com"
+          ],
+          "path": "^\\/action\\/0$",
+          "elements": [
+            "image"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "bat\\.bing\\.com\\/bat\\.js"
+      ]
+    },
+    {
+      "vendor": "Microsoft",
+      "product": "Microsoft Clarity",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "www.clarity.ms"
+          ],
+          "path": "^\\/tag\\/[^/]+$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "clarity\\.ms\\/tag\\/"
+      ]
+    },
+    {
+      "vendor": "HubSpot",
+      "product": "HubSpot",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "js.hs-scripts.com",
+            "js-eu1.hs-scripts.com",
+            "js-na2.hs-scripts.com"
+          ],
+          "path": "^\\/\\d+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Matomo",
+      "product": "Matomo",
+      "category": "analytics",
+      "urls": [
+        {
+          "path": "\\/(matomo|piwik)\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\b_paq\\.push\\("
+      ]
+    },
+    {
+      "vendor": "Vimeo",
+      "product": "Vimeo",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "player.vimeo.com"
+          ],
+          "path": "^\\/video\\/\\d+",
+          "elements": [
+            "iframe"
+          ]
+        },
+        {
+          "hosts": [
+            "player.vimeo.com"
+          ],
+          "path": "^\\/api\\/player\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Stripe",
+      "product": "Stripe.js",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "js.stripe.com"
+          ],
+          "path": "^\\/(v3\\/?|[a-z]+\\/stripe\\.js)$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Cloudflare",
+      "product": "Cloudflare Turnstile",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "challenges.cloudflare.com"
+          ],
+          "path": "^\\/turnstile\\/v0\\/api\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Amazon Web Services",
+      "product": "AWS WAF",
+      "category": "necessary",
+      "siteInfrastructure": true,
+      "urls": [
+        {
+          "hostSuffixes": [
+            ".awswaf.com"
+          ],
+          "path": "^(\\/[^/]+)+\\/(challenge\\.js|challenge\\.compact\\.js|jsapi\\.js)$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "DataDome",
+      "product": "DataDome JavaScript Tag",
+      "category": "necessary",
+      "siteInfrastructure": true,
+      "urls": [
+        {
+          "hosts": [
+            "js.datadome.co"
+          ],
+          "path": "^(\\/v\\d+\\.\\d+\\.\\d+)?\\/tags\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "HUMAN",
+      "product": "HUMAN Bot Defender",
+      "category": "necessary",
+      "siteInfrastructure": true,
+      "urls": [
+        {
+          "hosts": [
+            "client.perimeterx.net"
+          ],
+          "path": "^\\/px[0-9a-z]+\\/main\\.min\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Fleetorix",
+      "product": "Fleetorix consent banner",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.fleetorix.com"
+          ],
+          "path": "^\\/v\\d+\\/[^/]+\\/snippet\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Spotify",
+      "product": "Spotify for Creators",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "anchor.fm",
+            "www.anchor.fm"
+          ],
+          "path": "^\\/[^/]+\\/embed(\\/|$)",
+          "elements": [
+            "iframe"
+          ]
+        },
+        {
+          "hosts": [
+            "creators.spotify.com"
+          ],
+          "path": "^\\/pod\\/(show|profile)\\/[^/]+\\/embed(\\/|$)",
+          "elements": [
+            "iframe"
+          ]
+        }
+      ]
+    }
+  ],
+  "consentTools": [
+    {
+      "vendor": "CookieYes",
+      "product": "CookieYes",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn-cookieyes.com"
+          ],
+          "path": "^\\/.*$"
+        }
+      ]
+    },
+    {
+      "vendor": "Usercentrics",
+      "product": "Cookiebot",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "consent.cookiebot.com"
+          ],
+          "path": "^\\/uc\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "consent.cookiebot.com"
+          ],
+          "path": "^\\/[0-9a-f-]{36}\\/cd\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "OneTrust",
+      "product": "OneTrust",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.cookielaw.org"
+          ],
+          "path": "^\\/consent\\/[0-9a-f-]{36}(-test)?\\/otSDKStub\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "iubenda",
+      "product": "Iubenda",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.iubenda.com"
+          ],
+          "path": "^\\/cs\\/(beta\\/)?iubenda_cs\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Didomi",
+      "product": "Didomi",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "sdk.privacy-center.org"
+          ],
+          "path": "^\\/[^/]+\\/loader\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\.id\\s*=\\s*[\"']spcloader[\"']"
+      ]
+    },
+    {
+      "vendor": "KIProtect",
+      "product": "Klaro",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.kiprotect.com"
+          ],
+          "path": "^\\/klaro\\/[^/]+\\/klaro(-no-css)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "api.kiprotect.com"
+          ],
+          "path": "^\\/v1\\/privacy-managers\\/[0-9a-f]+\\/klaro\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    }
+  ]
+}

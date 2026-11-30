@@ -1,0 +1,14 @@
+{
+  "name": "fleetorix-skills",
+  "owner": {
+    "name": "Fleetorix",
+    "url": "https://www.fleetorix.com"
+  },
+  "plugins": [
+    {
+      "name": "fleetorix-markup",
+      "source": "./",
+      "description": "Mark up a site's third-party scripts, iframes and media for Fleetorix's cookie banner, and switch Cookiebot's markup to Fleetorix's."
+    }
+  ]
+}

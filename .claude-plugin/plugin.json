@@ -1,0 +1,17 @@
+{
+  "name": "fleetorix-markup",
+  "description": "Mark up a site's third-party scripts, iframes and media for Fleetorix's cookie banner, and switch Cookiebot's markup to Fleetorix's.",
+  "author": {
+    "name": "Fleetorix",
+    "url": "https://www.fleetorix.com"
+  },
+  "homepage": "https://www.fleetorix.com",
+  "repository": "https://github.com/mauricedb/fleetorix-skills",
+  "license": "MIT",
+  "keywords": [
+    "cookie consent",
+    "cookiebot",
+    "gdpr",
+    "fleetorix"
+  ]
+}
