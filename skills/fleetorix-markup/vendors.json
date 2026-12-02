@@ -557,6 +557,22 @@
       ]
     },
     {
+      "vendor": "Objectis",
+      "product": "CookieScript",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.cookie-script.com"
+          ],
+          "path": "^\\/s\\/[0-9a-z]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Usercentrics",
       "product": "Cookiebot",
       "action": "another consent tool: remove it when installing the Snippet",

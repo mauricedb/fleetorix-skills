@@ -1,6 +1,6 @@
 ---
 name: fleetorix-markup
-description: Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts Cookiebot markup (data-cookieconsent, data-cookieblock-src, Cookiebot's uc.js tag) to Fleetorix's. Use when installing or adding Fleetorix on a site, switching a site from Cookiebot to Fleetorix or removing Cookiebot, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab).
+description: Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts another consent tool's markup and banner tag to Fleetorix's: Cookiebot (data-cookieconsent, data-cookieblock-src, uc.js), CookieScript (data-cookiescript, data-cookiecategory, cdn.cookie-script.com) and CookieYes (data-cookieyes, cdn-cookieyes.com). Use when installing or adding Fleetorix on a site, switching a site from Cookiebot, CookieScript (Cookie Script) or CookieYes to Fleetorix or removing one of them, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab).
 ---
 
 # Fleetorix markup
@@ -18,9 +18,21 @@ You work through the site's own source (HTML, JSX, templates), edit only the wor
 ## Ground rules
 
 - **Working tree only.** Leave every change unstaged and uncommitted, so the developer reviews the diff before anything ships.
-- **A Cookie Category comes from Cookiebot's markup, a vendor match in `vendors.json`, or the developer.** For any other tag, ask, and list it as unknown until the developer chooses.
+- **A Cookie Category comes from another consent tool's markup, a vendor match in `vendors.json`, or the developer.** For any other tag, ask, and list it as unknown until the developer chooses.
 - **The Snippet Tag comes from the developer.** It holds their Domain's key, so you put in only the tag they paste.
 - **The developer's language.** This skill is in English; talk to the developer and write the report in the language they use with you.
+
+## Other consent tools
+
+A site switching to Fleetorix carries another consent tool's markup and banner tag. Each tool this skill converts has a file in `tools/`, next to this file, with its markers, its mapping, its conversion details and what it can't convert:
+
+| Tool         | Found by                                                          | Read                    |
+| ------------ | ----------------------------------------------------------------- | ----------------------- |
+| Cookiebot    | `data-cookieconsent`, `data-cookieblock-src`, `consent.cookiebot` | `tools/cookiebot.md`    |
+| CookieScript | `data-cookiescript`, `data-cookiecategory`, `cookie-script.com`   | `tools/cookiescript.md` |
+| CookieYes    | `data-cookieyes`, `cdn-cookieyes.com`                             | `tools/cookieyes.md`    |
+
+Read the file of each tool step 1 finds, and only those. A site can carry several tools, such as leftover markup of an old tool next to the live one: convert every tool's markup you find.
 
 ## Steps
 
@@ -30,45 +42,18 @@ Search the whole repository, skipping dependencies and build output (`node_modul
 
 - `<script`, `<iframe`, `<img`, `<picture`, `<video` and `<audio` whose URL (`src`, `srcset`, `poster`, a `<source>` child's `src`) points at another site: an absolute or protocol-relative URL on a host that isn't the site's own;
 - inline `<script>` blocks that load something from another site (a loader that creates a script element or sets a pixel's URL);
-- Cookiebot's markup: `data-cookieconsent`, `data-cookieblock-src`, `type="text/plain"`, and `consent.cookiebot.com` or `consent.cookiebot.eu` (Cookiebot's `uc.js` tag, with its `data-blockingmode`);
-- what this skill can't convert (see **Not handled**): `next/script` and `<Script`, `createElement(`, `document.write`, `Cookiebot.`, `CookiebotOnAccept`, `CookiebotOnDecline` and `CookiebotOnConsentReady`. An inline loader whose own code calls `createElement`, such as the GTM container snippet or the Meta Pixel snippet, is an unmarked tag like any other.
+- each tool's markers in **Other consent tools**, then, for each tool found, the markers in its file;
+- what this skill can't convert (see **Not handled**, and each found tool's own list): `next/script` and `<Script`, `createElement(` and `document.write`. An inline loader whose own code calls `createElement`, such as the GTM container snippet or the Meta Pixel snippet, is an unmarked tag like any other.
 
-Done when every hit is in an inventory, each with its file and line and one of: **Cookiebot-marked**, **Cookiebot's own tag**, **unmarked**, **already Fleetorix markup**, or **not handled**.
+Done when every hit is in an inventory, each with its file and line and one of: **marked by a consent tool** (naming the tool), **a consent tool's own tag**, **unmarked**, **already Fleetorix markup**, or **not handled**.
 
-When Cookiebot's tag has `data-blockingmode="auto"`, Cookiebot held the site's scripts back by itself, so its third-party tags probably carry no Cookiebot markup. Tell the developer so now, and handle those tags as unmarked in step 3.
+### 2. Convert the consent tools' markup
 
-### 2. Convert the Cookiebot-marked tags
+For each tag a consent tool marked, read its values and look them up in that tool's file. Each value gives a Cookie Category, "runs without consent", or "unknown". Convert as **Converting a consent tool's markup** says, plus the tool file's details.
 
-Read the categories from `data-cookieconsent` (a comma-separated list) and look them up:
+With several values on one tag, map each one and keep the strictest Cookie Category: `marketing`, then `analytics`, then `functional`. Fleetorix gates a tag on one Cookie Category only, so flag the tag in the report, as its tool file says. When one of the values is unknown, the whole tag is unknown: that value could be the strictest, so the developer chooses.
 
-| Cookiebot | Fleetorix |
-| --- | --- |
-| `data-cookieconsent="preferences"` | `data-fleetorix-category="functional"` |
-| `data-cookieconsent="statistics"` | `data-fleetorix-category="analytics"` |
-| `data-cookieconsent="marketing"` | `data-fleetorix-category="marketing"` |
-| `data-cookieconsent="statistics, marketing"` | `data-fleetorix-category="marketing"`, the strictest of them: flag it in the report |
-| `data-cookieconsent="necessary"` | No category: a normal running tag with a source comment |
-| `data-cookieconsent="ignore"` | No category: a normal running tag with a source comment |
-
-**A tag that gets a Cookie Category** becomes Fleetorix markup:
-
-- Replace `data-cookieconsent` with `data-fleetorix-category` and the Cookie Category.
-- A script: keep or add `type="text/plain"`, and move `src` to `data-src`. When the tag had no `type="text/plain"` but another runnable `type` (such as `module`), move that `type` to `data-type`. An inline script keeps its body as it is.
-- An iframe, image, video or audio: move `data-cookieblock-src` (or `src`) to `data-src`. Gate the rest as **Fleetorix markup reference** says.
-- With several Cookiebot categories, map each one and keep the strictest: `marketing`, then `analytics`, then `functional` (`necessary` and `ignore` don't count). Fleetorix gates a tag on one Cookie Category only, so flag the tag in the report for the developer to check the choice or split the tag.
-
-**A tag that runs without consent** (`necessary`, `ignore`) stays a normal running tag:
-
-- Remove `data-cookieconsent`.
-- Make it run again: drop `type="text/plain"` (or put back the `type` Cookiebot moved), and move `data-cookieblock-src` back to `src`.
-- Add a one-line source comment just above it in the file's own syntax, such as `<!-- Cookiebot marked this tag "necessary": it runs without consent. -->`:
-  - HTML: `<!-- … -->`;
-  - JSX: `{/* … */}` among the children, or `// …` above a `return` whose root is the tag;
-  - templates: Twig `{# … #}`, Liquid `{% comment %}…{% endcomment %}`, Blade `{{-- … --}}`, ERB `<%# … %>`, Handlebars `{{!-- … --}}`.
-
-  The comment is the whole record: no `data-fleetorix-category` on this tag, because Fleetorix reads any value there as a Cookie Category to wait for.
-
-Done when every Cookiebot-marked tag is converted and no `data-cookieconsent` or `data-cookieblock-src` is left in the source.
+Done when every tag a consent tool marked is converted or listed as unknown, and none of a found tool's markers is left on a converted tag.
 
 ### 3. Match the unmarked tags against the vendor snapshot
 
@@ -82,25 +67,49 @@ Take the first entry in the file that matches, and act on it:
 - **The GTM container snippet** (Google Tag Manager's `gtm.js`, or its inline loader): a Gated Script tagged `analytics`. This is Basic mode, the setup Fleetorix recommends: the container and every tag in it load once the Visitor grants Analytics.
 - **A `products` entry with `functional`, `analytics` or `marketing`:** gate the tag with that Cookie Category, as **Fleetorix markup reference** says. Its reason in the report is the vendor match, with the entry's `product`.
 - **A `products` entry with `necessary`**, Site infrastructure (`siteInfrastructure: true`) included: leave the tag running, unchanged. Its reason in the report is the vendor match.
-- **A `consentTools` entry:** another consent tool. Propose removing it, since the Snippet takes its place, and remove it once the developer agrees.
-- **No match:** list the tag as **unknown, you choose**, with its URL and file, and ask the developer for its Cookie Category: `functional`, `analytics`, `marketing`, or "runs without consent". Gate each one they choose a category for; a suggestion of your own is a guess, so give none.
+- **A `consentTools` entry:** another consent tool's own tag. Handle it in step 4.
+- **No match:** list the tag as **unknown, you choose**, with its URL and file.
 
-Done when every unmarked tag is gated or left running from a vendor match, proposed for removal, decided by the developer, or listed as unknown.
+Ask the developer once, in one batched question, for the Cookie Category of every tag listed as unknown, from this step and from step 2: `functional`, `analytics`, `marketing`, or "runs without consent". Gate each one they choose a category for; a suggestion of your own is a guess, so give none.
 
-### 4. Replace Cookiebot's own tag
+Done when every unmarked tag is gated or left running from a vendor match, is a consent tool's own tag, decided by the developer, or listed as unknown.
 
-Cookiebot's tag looks like `<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="…">`. Propose removing it, and ask the developer to paste their Domain's Snippet Tag from the Fleetorix dashboard (the Installation tab). When they paste it, put it where Cookiebot's tag was, as high in the `<head>` as possible, without `async` or `defer`. Until they do, leave Cookiebot's tag in place and list it in the report as still to replace.
+### 4. Replace the consent tools' own tags
+
+Propose removing every consent tool's own tag you found (its tool file shows it, and so does a `consentTools` match), since the Snippet takes their place. Ask the developer to paste their Domain's Snippet Tag from the Fleetorix dashboard (the Installation tab). When they paste it, put it where the first consent tool's tag was, as high in the `<head>` as possible, without `async` or `defer`, and remove the tools' tags once the developer agrees. Until they paste it, leave the tools' tags in place and list them in the report as still to replace.
 
 ### 5. Report
 
 End with the report, in the developer's language:
 
-1. **Changed:** each tag, with its file and line, its Cookie Category (or "runs without consent"), and why: the Cookiebot value it came from, the vendor match, or the developer's choice. Include the vendor matches left running, and the consent tools removed or proposed for removal.
-2. **Check these:** each tag that had several Cookiebot categories, with the one it got, and, when Cookiebot's tag had `data-blockingmode="auto"`, the warning that the site's third-party tags carried no Cookiebot markup.
-3. **Unknown:** each unmarked tag still without a Cookie Category.
-4. **Not handled:** each hit, with its file, line and the pointer from **Not handled**.
-5. **Next:** review the diff (nothing is committed), replace Cookiebot's tag if it's still there, and test the banner on the site.
-6. Close with: converting the markup doesn't make the site compliant. The developer still decides what each tag does, which Cookie Category it needs, and what the cookie policy says.
+1. **Found:** the consent tools whose markup or tags the site carried.
+2. **Changed:** each tag, with its file and line, its Cookie Category (or "runs without consent"), and why: the tool's value it came from, the vendor match, or the developer's choice. Include the vendor matches left running, and the consent tools' tags removed or proposed for removal.
+3. **Check these:** each tag that had several values, with the one Cookie Category it got, and each warning a tool file adds.
+4. **Unknown:** each tag still without a Cookie Category.
+5. **Not handled:** each hit, with its file, line and the pointer from **Not handled** or its tool file.
+6. **Next:** review the diff (nothing is committed), replace the consent tools' tags if they're still there, and test the banner on the site.
+7. Close with: converting the markup doesn't make the site compliant. The developer still decides what each tag does, which Cookie Category it needs, and what the cookie policy says.
+
+## Converting a consent tool's markup
+
+**A tag that gets a Cookie Category** becomes Fleetorix markup:
+
+- Replace the tool's category markup with `data-fleetorix-category` and the Cookie Category, and remove the tool's other markers.
+- A script: keep or add `type="text/plain"`, and move `src` to `data-src`. When the tag had no `type="text/plain"` but another runnable `type` (such as `module`), move that `type` to `data-type`. An inline script keeps its body as it is.
+- An iframe, image, video or audio: its URL goes in `data-src`. Gate the rest as **Fleetorix markup reference** says.
+
+**A tag that runs without consent** stays a normal running tag:
+
+- Remove the tool's markers.
+- Make it run again: drop `type="text/plain"` (or put back the `type` the tool moved), and put its URL back in `src`.
+- Add a one-line source comment just above it in the file's own syntax, naming the tool and its value, such as `<!-- Cookiebot marked this tag "necessary": it runs without consent. -->`:
+  - HTML: `<!-- … -->`;
+  - JSX: `{/* … */}` among the children, or `// …` above a `return` whose root is the tag;
+  - templates: Twig `{# … #}`, Liquid `{% comment %}…{% endcomment %}`, Blade `{{-- … --}}`, ERB `<%# … %>`, Handlebars `{{!-- … --}}`.
+
+  The comment is the whole record: no `data-fleetorix-category` on this tag, because Fleetorix reads any value there as a Cookie Category to wait for.
+
+**A tag whose value is unknown** keeps the tool's markup until the developer chooses in step 3; then convert it as above.
 
 ## Fleetorix markup reference
 
@@ -119,7 +128,7 @@ This is the rule set of the dashboard's converter.
 Leave these as they are, and say so in the report:
 
 - a tag that already has `data-fleetorix-category`: it is gated already;
-- a tag with `data-src` but no Cookiebot markup: another library lazy-loads it;
+- a tag with `data-src` but no consent tool's markup: another library lazy-loads it;
 - a script whose `type` never runs (`application/ld+json`, `importmap`, `speculationrules`): there is nothing to gate.
 
 A `<noscript>` fallback, such as a tracking pixel, loads only with scripting off, where the snippet can't gate it. Remove it, as the converter does, and list it under **Changed**.
@@ -130,6 +139,5 @@ These need the developer's own judgement. Leave them unchanged and list each wit
 
 - **Next.js `<Script>`** (`next/script`): Next injects it from JavaScript, after the snippet has read the page. Render a plain `<script>` element with Gated Script markup in the server-rendered HTML instead.
 - **Tags injected from JavaScript** in script files or components (`createElement`, `document.write`, a loader in `useEffect`): move the tag into the HTML as a Gated Script, or put the loading code in an inline Gated Script of its Cookie Category.
-- **Tags configured inside Google Tag Manager:** outside the repository. Gate the GTM container snippet itself, and check the container's triggers: a trigger on Cookiebot's `cookie_consent_update` event no longer fires.
-- **Cookiebot's JavaScript API** (`Cookiebot.consent.*`, `Cookiebot.consented`, `CookiebotOnAccept`, `CookiebotOnDecline`, `CookiebotOnConsentReady`): Fleetorix offers no consent API to page code. Move the code that waits for consent into an inline Gated Script of the matching Cookie Category; Fleetorix reloads the page when the Visitor withdraws consent.
-- **Cookiebot loaded from Google Tag Manager** (the Cookiebot CMP tag): remove that tag from the container, and install the Snippet Tag in the site's `<head>`.
+- **Tags configured inside Google Tag Manager:** outside the repository. Gate the GTM container snippet itself, and check the container's triggers: a trigger on another consent tool's event no longer fires.
+- **Another consent tool's JavaScript API and listeners:** Fleetorix offers no consent API to page code, and you don't rewrite JavaScript whose consent check may test one specific category. Each tool file lists its API with the pointer.
