@@ -1,6 +1,6 @@
 ---
 name: fleetorix-markup
-description: Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts Cookiebot markup (data-cookieconsent, data-cookieblock-src, Cookiebot's uc.js tag) to Fleetorix's. Use when installing Fleetorix on a site or switching a site from Cookiebot to Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab).
+description: Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts Cookiebot markup (data-cookieconsent, data-cookieblock-src, Cookiebot's uc.js tag) to Fleetorix's. Use when installing or adding Fleetorix on a site, switching a site from Cookiebot to Fleetorix or removing Cookiebot, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab).
 ---
 
 # Fleetorix markup
