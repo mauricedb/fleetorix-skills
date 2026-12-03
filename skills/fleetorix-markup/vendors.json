@@ -433,6 +433,37 @@
       ]
     },
     {
+      "vendor": "Adyen",
+      "product": "Adyen Web",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "checkoutshopper-live.adyen.com",
+            "checkoutshopper-live-in.adyen.com",
+            "checkoutshopper-live.cdn.adyen.com",
+            "checkoutshopper-live-us.cdn.adyen.com",
+            "checkoutshopper-live-au.cdn.adyen.com",
+            "checkoutshopper-live-nea.cdn.adyen.com",
+            "checkoutshopper-live-in.cdn.adyen.com"
+          ],
+          "path": "^\\/checkoutshopper\\/sdk\\/[\\d.]+\\/adyen\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "checkoutshopper-live.adyen.com"
+          ],
+          "path": "^\\/checkoutshopper\\/images\\/logos\\/.+\\.(svg|png)$",
+          "elements": [
+            "image"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Cloudflare",
       "product": "Cloudflare Turnstile",
       "category": "necessary",
@@ -442,6 +473,23 @@
             "challenges.cloudflare.com"
           ],
           "path": "^\\/turnstile\\/v0\\/api\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "reCAPTCHA",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "www.google.com",
+            "www.recaptcha.net"
+          ],
+          "path": "^\\/recaptcha\\/api\\.js$",
           "elements": [
             "script"
           ]
@@ -495,6 +543,24 @@
           "path": "^\\/px[0-9a-z]+\\/main\\.min\\.js$",
           "elements": [
             "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Mono Solutions",
+      "product": "Mono CDN",
+      "category": "necessary",
+      "siteInfrastructure": true,
+      "urls": [
+        {
+          "hosts": [
+            "site-assets.cdnmns.com"
+          ],
+          "path": "^\\/[0-9a-f]{32}\\/.+$",
+          "elements": [
+            "script",
+            "image"
           ]
         }
       ]
