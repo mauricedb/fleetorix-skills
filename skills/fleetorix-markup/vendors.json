@@ -672,7 +672,16 @@
           "hosts": [
             "cdn.cookielaw.org"
           ],
-          "path": "^\\/consent\\/[0-9a-f-]{36}(-test)?\\/otSDKStub\\.js$",
+          "path": "^\\/consent\\/[0-9a-f-]{36}(-test)?\\/(otSDKStub|OtAutoBlock)\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "cdn.cookielaw.org"
+          ],
+          "path": "^\\/scripttemplates\\/otSDKStub\\.js$",
           "elements": [
             "script"
           ]

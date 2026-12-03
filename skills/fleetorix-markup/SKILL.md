@@ -1,6 +1,6 @@
 ---
 name: fleetorix-markup
-description: "Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts another consent tool's markup and banner tag to Fleetorix's: Cookiebot (data-cookieconsent, data-cookieblock-src, uc.js), CookieScript (data-cookiescript, data-cookiecategory, cdn.cookie-script.com) and CookieYes (data-cookieyes, cdn-cookieyes.com). Use when installing or adding Fleetorix on a site, switching a site from Cookiebot, CookieScript (Cookie Script) or CookieYes to Fleetorix or removing one of them, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab)."
+description: "Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts another consent tool's markup and banner tag to Fleetorix's: Cookiebot (data-cookieconsent, uc.js), CookieScript (data-cookiescript, data-cookiecategory), CookieYes (data-cookieyes), OneTrust (optanon-category-, otSDKStub.js), Iubenda (_iub_cs_activate, data-iub-purposes), Didomi (didomi/javascript, data-vendor) and Klaro (data-name, klaroConfig). Use when installing or adding Fleetorix on a site, switching a site from one of these tools (CookieScript is also spelled Cookie Script) to Fleetorix or removing one, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab)."
 ---
 
 # Fleetorix markup
@@ -31,6 +31,10 @@ A site switching to Fleetorix carries another consent tool's markup and banner t
 | Cookiebot    | `data-cookieconsent`, `data-cookieblock-src`, `consent.cookiebot` | `tools/cookiebot.md`    |
 | CookieScript | `data-cookiescript`, `data-cookiecategory`, `cookie-script.com`   | `tools/cookiescript.md` |
 | CookieYes    | `data-cookieyes`, `cdn-cookieyes.com`                             | `tools/cookieyes.md`    |
+| OneTrust     | `optanon-category-`, `otSDKStub`, `OtAutoBlock`, `cookielaw.org`  | `tools/onetrust.md`     |
+| Iubenda      | `_iub_cs_activate`, `data-iub-purposes`, `iubenda.com`            | `tools/iubenda.md`      |
+| Didomi       | `didomi/javascript`, `didomi/html`, `spcloader`, `privacy-center` | `tools/didomi.md`       |
+| Klaro        | `data-name` with `data-src`, `klaroConfig`, `klaro.js`            | `tools/klaro.md`        |
 
 Read the file of each tool step 1 finds, and only those. A site can carry several tools, such as leftover markup of an old tool next to the live one: convert every tool's markup you find.
 

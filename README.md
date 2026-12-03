@@ -4,14 +4,14 @@ Agent skills for [Fleetorix](https://www.fleetorix.com), the cookie banner for d
 
 ## fleetorix-markup
 
-Your coding agent marks up the third-party scripts, iframes, images, video and audio in your site's own source (HTML, JSX, templates), so Fleetorix's banner runs them only after consent. Switching from Cookiebot, CookieScript or CookieYes? It converts that tool's markup (such as Cookiebot's `data-cookieconsent`) to Fleetorix's and replaces its tag with your Fleetorix tag.
+Your coding agent marks up the third-party scripts, iframes, images, video and audio in your site's own source (HTML, JSX, templates), so Fleetorix's banner runs them only after consent. Switching from Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi or Klaro? It converts that tool's markup (such as Cookiebot's `data-cookieconsent`) to Fleetorix's and replaces its tag with your Fleetorix tag.
 
 The agent leaves every change in your working tree for you to review, and ends with a report of what it changed, why, and what it couldn't handle. Converting the markup doesn't make a site compliant: you still decide what each tag does and which category it needs.
 
 ### When to use it
 
 - **Installing Fleetorix on a site** whose HTML, JSX or templates load third-party scripts, iframes, images, video or audio: analytics, ad pixels, chat widgets, embedded videos and maps.
-- **Switching a site from Cookiebot, CookieScript or CookieYes to Fleetorix**: the agent converts the tool's markup tag by tag and swaps the tool's own tag for Fleetorix's. A site with leftover markup of an older tool too gets both converted.
+- **Switching a site from Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi or Klaro to Fleetorix**: the agent converts the tool's markup tag by tag and swaps the tool's own tag for Fleetorix's. A site with leftover markup of an older tool too gets both converted.
 - **Adding a new third-party tag later**: ask the agent to mark up just that tag, or to check the site for tags that still load without consent.
 
 ### Before you start
@@ -32,6 +32,7 @@ The agent leaves every change in your working tree for you to review, and ends w
 - "Switch this site from Cookiebot to Fleetorix."
 - "We're moving from CookieScript to Fleetorix. Convert the markup."
 - "Replace CookieYes with Fleetorix on this site."
+- "We're on OneTrust. Switch the site to Fleetorix."
 - "Mark up the third-party scripts and embeds in this site for Fleetorix."
 - "I added a YouTube embed to the pricing page. Gate it with Fleetorix."
 - "Find the tags in this site that still load before consent, and gate them with Fleetorix."
