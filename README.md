@@ -42,7 +42,7 @@ The agent leaves every change in your working tree for you to review, and ends w
 The agent lists these in its report with a pointer, and leaves them for you:
 
 - Tags that live outside the source, such as tags configured in Google Tag Manager or a CMS admin. Gate the GTM container snippet itself, and set the rest up where they live.
-- Tags injected from JavaScript, including Next.js `<Script>`: they load after the banner has read the page.
+- Tags injected from JavaScript, including Next.js `<Script>`: they run as soon as they are injected, so they carry no Fleetorix markup.
 - Code that calls another consent tool's JavaScript API or listens for its events (`Cookiebot.consent`, `CookieScript.instance` and the like): Fleetorix has no consent API for page code.
 
 ## Install

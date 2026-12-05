@@ -11,6 +11,8 @@ Fleetorix's banner snippet runs a tag only once the Visitor grants its Cookie Ca
 - a **Gated Iframe**: `<iframe data-fleetorix-category="marketing" data-src="https://…">`;
 - **Gated Media**: `<img>`, `<picture>`, `<video>` or `<audio>` with `data-fleetorix-category` on the outer element and its URLs in `data-src`, `data-srcset` and `data-poster`.
 
+The snippet also gates such a tag that the page adds later, such as one a component renders on an SPA route: it runs or loads once its Cookie Category is granted, each element once.
+
 The Cookie Categories are `functional`, `analytics` and `marketing`. A tag that needs no consent carries no Fleetorix markup at all: it is a normal running tag.
 
 You work through the site's own source (HTML, JSX, templates), edit only the working tree, and end with a report the developer reviews.
@@ -141,7 +143,7 @@ A `<noscript>` fallback, such as a tracking pixel, loads only with scripting off
 
 These need the developer's own judgement. Leave them unchanged and list each with its pointer:
 
-- **Next.js `<Script>`** (`next/script`): Next injects it from JavaScript, after the snippet has read the page. Render a plain `<script>` element with Gated Script markup in the server-rendered HTML instead.
+- **Next.js `<Script>`** (`next/script`): Next injects it from JavaScript as a running script, so it can't carry Gated Script markup. Render a plain `<script>` element with Gated Script markup instead.
 - **Tags injected from JavaScript** in script files or components (`createElement`, `document.write`, a loader in `useEffect`): move the tag into the HTML as a Gated Script, or put the loading code in an inline Gated Script of its Cookie Category.
 - **Tags configured inside Google Tag Manager:** outside the repository. Gate the GTM container snippet itself, and check the container's triggers: a trigger on another consent tool's event no longer fires.
 - **Another consent tool's JavaScript API and listeners:** Fleetorix offers no consent API to page code, and you don't rewrite JavaScript whose consent check may test one specific category. Each tool file lists its API with the pointer.
