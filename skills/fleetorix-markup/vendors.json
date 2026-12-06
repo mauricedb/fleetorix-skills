@@ -645,7 +645,8 @@
       "urls": [
         {
           "hosts": [
-            "consent.cookiebot.com"
+            "consent.cookiebot.com",
+            "consent.cookiebot.eu"
           ],
           "path": "^\\/uc\\.js$",
           "elements": [
@@ -654,7 +655,8 @@
         },
         {
           "hosts": [
-            "consent.cookiebot.com"
+            "consent.cookiebot.com",
+            "consent.cookiebot.eu"
           ],
           "path": "^\\/[0-9a-f-]{36}\\/cd\\.js$",
           "elements": [
