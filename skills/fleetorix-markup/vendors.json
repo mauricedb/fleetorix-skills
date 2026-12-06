@@ -606,6 +606,85 @@
           ]
         }
       ]
+    },
+    {
+      "vendor": "OpenJS Foundation",
+      "product": "jQuery",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "code.jquery.com"
+          ],
+          "path": "^\\/jquery(-migrate)?(-\\d+\\.\\d+\\.\\d+(-[0-9a-z.]+)?|-latest|-git)?(\\.slim)?(\\.module)?(\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "ajax.googleapis.com",
+            "cdnjs.cloudflare.com"
+          ],
+          "path": "^\\/ajax\\/libs\\/(jquery|jquery-migrate)\\/[^/]+\\/\\1(\\.slim)?(\\.module)?(\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "cdn.jsdelivr.net"
+          ],
+          "path": "^\\/npm\\/(jquery|jquery-migrate)(@[^/]+)?(\\/dist(-module)?\\/\\1(\\.slim)?(\\.module)?(\\.min)?\\.js)?$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "cdn.jsdelivr.net"
+          ],
+          "path": "^\\/gh\\/jquery\\/jquery(@[^/]+)?(\\/dist(-module)?\\/jquery(\\.slim)?(\\.module)?(\\.min)?\\.js)?$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "OpenJS Foundation",
+      "product": "jQuery UI",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "code.jquery.com"
+          ],
+          "path": "^\\/ui\\/[^/]+\\/jquery-ui(\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "ajax.googleapis.com",
+            "cdnjs.cloudflare.com"
+          ],
+          "path": "^\\/ajax\\/libs\\/jqueryui\\/[^/]+\\/jquery-ui(\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "cdn.jsdelivr.net"
+          ],
+          "path": "^\\/npm\\/(jquery-ui(@[^/]+)?(\\/dist\\/jquery-ui(\\.min)?\\.js)?|jquery-ui-dist(@[^/]+)?(\\/jquery-ui(\\.min)?\\.js)?)$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
     }
   ],
   "consentTools": [
