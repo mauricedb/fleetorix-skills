@@ -828,6 +828,95 @@
           ]
         }
       ]
+    },
+    {
+      "vendor": "Usercentrics",
+      "product": "Usercentrics",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "web.cmp.usercentrics.eu"
+          ],
+          "path": "^\\/(ui\\/loader|tcf\\/stub)\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "app.usercentrics.eu"
+          ],
+          "path": "^\\/(browser-ui\\/[^/]+\\/loader|latest\\/main)\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "privacy-proxy.usercentrics.eu"
+          ],
+          "path": "^\\/[^/]+\\/uc-block\\.bundle\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "CookieHub",
+      "product": "CookieHub",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.cookiehub.eu",
+            "cookiehub.net"
+          ],
+          "path": "^\\/c2\\/[0-9a-z]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "dash.cookiehub.com",
+            "cookiehub.net"
+          ],
+          "path": "^\\/dev\\/[0-9a-z]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "cdn.cookiehub.eu"
+          ],
+          "path": "^\\/(tcf|gpp)\\/v3\\/stub\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\.src\\s*=\\s*[\"']https:\\/\\/(cdn\\.cookiehub\\.eu|cookiehub\\.net)\\/c2\\/"
+      ]
+    },
+    {
+      "vendor": "CookieConsent.io",
+      "product": "CookieConsent.io",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "edge.cookieconsent.io"
+          ],
+          "path": "^\\/prod\\/js\\/[0-9a-f-]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
     }
   ]
 }
