@@ -257,6 +257,24 @@
           "elements": [
             "image"
           ]
+        },
+        {
+          "hosts": [
+            "snap.licdn.com"
+          ],
+          "path": "^\\/\\*$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hostSuffixes": [
+            ".linkedin.com"
+          ],
+          "path": "^\\/\\*$",
+          "elements": [
+            "image"
+          ]
         }
       ],
       "inlineLoaders": [
@@ -347,7 +365,7 @@
           "hosts": [
             "www.clarity.ms"
           ],
-          "path": "^\\/tag\\/[^/]+$",
+          "path": "^\\/tag\\/[^/]*$",
           "elements": [
             "script"
           ]
@@ -566,6 +584,32 @@
       ]
     },
     {
+      "vendor": "Lightspeed",
+      "product": "Lightspeed eCom CDN",
+      "category": "necessary",
+      "siteInfrastructure": true,
+      "urls": [
+        {
+          "hosts": [
+            "cdn.webshopapp.com"
+          ],
+          "path": "^\\/assets\\/[\\w.-]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "assets.webshopapp.com"
+          ],
+          "path": "^\\/core\\/[\\w.-]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Fleetorix",
       "product": "Fleetorix consent banner",
       "category": "necessary",
@@ -603,6 +647,86 @@
           "path": "^\\/pod\\/(show|profile)\\/[^/]+\\/embed(\\/|$)",
           "elements": [
             "iframe"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Cloudflare",
+      "product": "Cloudflare Web Analytics",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "static.cloudflareinsights.com"
+          ],
+          "path": "^\\/beacon\\.min\\.js(\\/v[0-9a-z]+)?$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Aiden",
+      "product": "Aiden",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "app.aiden.cx"
+          ],
+          "path": "^\\/webshop\\/build\\/aiden-embedded\\.min\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Hello Retail",
+      "product": "Hello Retail",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "helloretailcdn.com"
+          ],
+          "path": "^\\/helloretail\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Trusted Shops",
+      "product": "Trusted Shops widgets",
+      "category": "functional",
+      "urls": [
+        {
+          "hosts": [
+            "integrations.etrusted.com"
+          ],
+          "path": "^\\/applications\\/widget\\.js\\/v\\d+$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Elfsight",
+      "product": "Elfsight widgets",
+      "category": "analytics",
+      "urls": [
+        {
+          "hosts": [
+            "static.elfsight.com"
+          ],
+          "path": "^\\/platform\\/platform\\.js$",
+          "elements": [
+            "script"
           ]
         }
       ]
@@ -680,6 +804,22 @@
             "cdn.jsdelivr.net"
           ],
           "path": "^\\/npm\\/(jquery-ui(@[^/]+)?(\\/dist\\/jquery-ui(\\.min)?\\.js)?|jquery-ui-dist(@[^/]+)?(\\/jquery-ui(\\.min)?\\.js)?)$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Swiper",
+      "product": "Swiper",
+      "category": "necessary",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.jsdelivr.net"
+          ],
+          "path": "^\\/npm\\/swiper(@[^/]+)?\\/swiper(-element)?-bundle(\\.min)?\\.m?js$",
           "elements": [
             "script"
           ]
