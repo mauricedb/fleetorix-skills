@@ -8,7 +8,7 @@
     {
       "name": "fleetorix-markup",
       "source": "./",
-      "description": "Mark up a site's third-party scripts, iframes and media for Fleetorix's cookie banner, and switch Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi or Klaro markup to Fleetorix's."
+      "description": "Mark up a site's third-party scripts, iframes and media for Fleetorix's cookie banner, and switch Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro or Complianz markup to Fleetorix's."
     }
   ]
 }
