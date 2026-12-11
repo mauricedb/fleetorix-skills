@@ -978,7 +978,7 @@
           "hosts": [
             "web.cmp.usercentrics.eu"
           ],
-          "path": "^\\/(ui\\/loader|tcf\\/stub)\\.js$",
+          "path": "^\\/(ui\\/loader|tcf\\/stub|modules\\/autoblocker)\\.js$",
           "elements": [
             "script"
           ]
