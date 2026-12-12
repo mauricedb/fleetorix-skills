@@ -1,6 +1,6 @@
 {
   "name": "fleetorix-markup",
-  "description": "Mark up a site's third-party scripts, iframes and media for Fleetorix's cookie banner, and switch Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro or Complianz markup to Fleetorix's.",
+  "description": "Mark up a site's third-party scripts, iframes and media for Fleetorix's cookie banner, and switch Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro, Complianz or WPConsent markup to Fleetorix's.",
   "author": {
     "name": "Fleetorix",
     "url": "https://www.fleetorix.com"
@@ -20,6 +20,7 @@
     "didomi",
     "klaro",
     "complianz",
+    "wpconsent",
     "gdpr",
     "fleetorix"
   ]

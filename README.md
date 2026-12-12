@@ -4,14 +4,14 @@ Agent skills for [Fleetorix](https://www.fleetorix.com), the cookie banner for d
 
 ## fleetorix-markup
 
-Your coding agent marks up the third-party scripts, iframes, images, video and audio in your site's own source (HTML, JSX, templates), so Fleetorix's banner runs them only after consent. Switching from Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro or Complianz? It converts that tool's markup (such as Cookiebot's `data-cookieconsent`) to Fleetorix's and replaces its tag with your Fleetorix tag.
+Your coding agent marks up the third-party scripts, iframes, images, video and audio in your site's own source (HTML, JSX, templates), so Fleetorix's banner runs them only after consent. Switching from Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro, Complianz or WPConsent? It converts that tool's markup (such as Cookiebot's `data-cookieconsent`) to Fleetorix's and replaces its tag with your Fleetorix tag.
 
 The agent leaves every change in your working tree for you to review, and ends with a report of what it changed, why, and what it couldn't handle. Converting the markup doesn't make a site compliant: you still decide what each tag does and which category it needs.
 
 ### When to use it
 
 - **Installing Fleetorix on a site** whose HTML, JSX or templates load third-party scripts, iframes, images, video or audio: analytics, ad pixels, chat widgets, embedded videos and maps.
-- **Switching a site from Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro or Complianz to Fleetorix**: the agent converts the tool's markup tag by tag and swaps the tool's own tag for Fleetorix's. A site with leftover markup of an older tool too gets both converted.
+- **Switching a site from Cookiebot, CookieScript, CookieYes, OneTrust, Iubenda, Didomi, Klaro, Complianz or WPConsent to Fleetorix**: the agent converts the tool's markup tag by tag and swaps the tool's own tag for Fleetorix's. A site with leftover markup of an older tool too gets both converted.
 - **Adding a new third-party tag later**: ask the agent to mark up just that tag, or to check the site for tags that still load without consent.
 
 ### Before you start

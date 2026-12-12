@@ -1033,6 +1033,19 @@
       ]
     },
     {
+      "vendor": "WPConsent",
+      "product": "WPConsent",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/wp-content\\/plugins\\/(wpconsent-cookies-banner-privacy-suite|wpconsent-premium)\\/build\\/(frontend|consent-debug)\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "CookieHub",
       "product": "CookieHub",
       "action": "another consent tool: remove it when installing the Snippet",
