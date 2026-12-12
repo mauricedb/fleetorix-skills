@@ -220,6 +220,22 @@
       ]
     },
     {
+      "vendor": "Mediavine",
+      "product": "Mediavine",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "scripts.mediavine.com"
+          ],
+          "path": "^\\/tags\\/.+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Ahrefs",
       "product": "Ahrefs Web Analytics",
       "category": "analytics",
@@ -1065,6 +1081,53 @@
             "edge.cookieconsent.io"
           ],
           "path": "^\\/prod\\/js\\/[0-9a-f-]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "DevmanExtensions",
+      "product": "Google Marketing Tools for OpenCart",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [],
+      "inlineLoaders": [
+        "\\bis_google_consent_enabled\\s*=\\s*true\\b"
+      ]
+    },
+    {
+      "vendor": "consentmanager",
+      "product": "consentmanager",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hostSuffixes": [
+            ".consentmanager.net"
+          ],
+          "path": "^\\/delivery\\/(?!(?:js\\/)?accessibility).+$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Hu-manity.co",
+      "product": "Cookie Notice & Compliance",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/wp-content\\/plugins\\/cookie-notice\\/js\\/front(\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "cdn.hu-manity.co"
+          ],
+          "path": "^\\/hu-banner\\.min\\.js$",
           "elements": [
             "script"
           ]
