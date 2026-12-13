@@ -220,6 +220,23 @@
       ]
     },
     {
+      "vendor": "Google",
+      "product": "Google Ad Manager",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "securepubads.g.doubleclick.net",
+            "www.googletagservices.com"
+          ],
+          "path": "^\\/tag\\/js\\/gpt\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Mediavine",
       "product": "Mediavine",
       "category": "marketing",
@@ -1101,6 +1118,80 @@
       ]
     },
     {
+      "vendor": "CookieFirst",
+      "product": "CookieFirst",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "consent.cookiefirst.com",
+            "consent-eu.cookiefirst.com"
+          ],
+          "path": "^\\/sites\\/[^/]+\\/consent\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Whitecube",
+      "product": "Laravel Cookie Consent",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/cookie-consent\\/script$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bwebpackChunklaravel_cookie_consent\\b"
+      ]
+    },
+    {
+      "vendor": "Google",
+      "product": "Google Consent Mode",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [],
+      "inlineLoaders": [
+        "^(?=[\\s\\S]*\\bgtag\\(\\s*[\"']consent[\"']\\s*,\\s*[\"']default[\"'])(?=[\\s\\S]*[\"']denied[\"'])"
+      ]
+    },
+    {
+      "vendor": "Moove Agency",
+      "product": "GDPR Cookie Compliance",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/wp-content\\/plugins\\/gdpr-cookie-compliance\\/dist\\/scripts\\/main\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bvar\\s+moove_frontend_gdpr_scripts\\s*="
+      ]
+    },
+    {
+      "vendor": "n3t design",
+      "product": "n3t Cookie Consent",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/media\\/plg_n3tcookieconsent\\/js\\/(?:n3tconsentmanager|cookieconsent)(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\binitN3tConsentManager\\s*\\("
+      ]
+    },
+    {
       "vendor": "DevmanExtensions",
       "product": "Google Marketing Tools for OpenCart",
       "action": "another consent tool: remove it when installing the Snippet",
@@ -1123,6 +1214,9 @@
             "script"
           ]
         }
+      ],
+      "inlineLoaders": [
+        "\\bwindow\\.cmp_host\\s*=\\s*\\\\?[\"'][a-z0-9.-]*\\.consentmanager\\.net\\\\?[\"']"
       ]
     },
     {
