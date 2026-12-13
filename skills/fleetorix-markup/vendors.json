@@ -253,6 +253,22 @@
       ]
     },
     {
+      "vendor": "Azerion",
+      "product": "Azerion ad tag",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "mmcdn.nl"
+          ],
+          "path": "^\\/tags\\/[^/]+\\/[^/]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Ahrefs",
       "product": "Ahrefs Web Analytics",
       "category": "analytics",
