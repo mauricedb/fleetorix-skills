@@ -1151,6 +1151,25 @@
       ]
     },
     {
+      "vendor": "Cookie Confirm",
+      "product": "CookieConfirm",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "assets.cookieconfirm.com"
+          ],
+          "path": "^\\/js\\/consent\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\.src\\s*=\\s*[\"']https:\\/\\/assets\\.cookieconfirm\\.com\\/js\\/consent\\.js[\"']"
+      ]
+    },
+    {
       "vendor": "Whitecube",
       "product": "Laravel Cookie Consent",
       "action": "another consent tool: remove it when installing the Snippet",
