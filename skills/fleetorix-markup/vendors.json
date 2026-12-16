@@ -437,6 +437,15 @@
           "elements": [
             "script"
           ]
+        },
+        {
+          "hosts": [
+            "www.clarity.ms"
+          ],
+          "path": "^\\/\\*$",
+          "elements": [
+            "script"
+          ]
         }
       ],
       "inlineLoaders": [
@@ -793,6 +802,66 @@
             "static.elfsight.com"
           ],
           "path": "^\\/platform\\/platform\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "product": "Conversions API Parameter Builder",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.jsdelivr.net"
+          ],
+          "path": "^\\/npm\\/meta-capi-param-builder-clientjs(@[^/]+)?\\/dist\\/clientParamBuilder\\.bundle\\.js$",
+          "elements": [
+            "script"
+          ]
+        },
+        {
+          "hosts": [
+            "unpkg.com"
+          ],
+          "path": "^\\/meta-capi-param-builder-clientjs(@[^/]+)?\\/dist\\/clientParamBuilder\\.bundle\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "product": "ChatGPT Ads Measurement Pixel",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "bzrcdn.openai.com"
+          ],
+          "path": "^\\/sdk\\/oaiq\\.min\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\boaiq\\(\\s*['\"]init['\"]"
+      ]
+    },
+    {
+      "vendor": "Kelkoo Group",
+      "product": "Kelkoo Lead Tag",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "s.kk-resources.com"
+          ],
+          "path": "^\\/leadtag\\.js$",
           "elements": [
             "script"
           ]
