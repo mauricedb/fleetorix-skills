@@ -217,6 +217,9 @@
             "script"
           ]
         }
+      ],
+      "inlineLoaders": [
+        "[\"']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js(?:\\?[^\"']*)?[\"']"
       ]
     },
     {
@@ -262,6 +265,22 @@
             "mmcdn.nl"
           ],
           "path": "^\\/tags\\/[^/]+\\/[^/]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Refinery89",
+      "product": "Refinery89 ad tag",
+      "category": "marketing",
+      "urls": [
+        {
+          "hosts": [
+            "tags.refinery89.com"
+          ],
+          "path": "^\\/(?:v2\\/)?[^/]+\\.js$",
           "elements": [
             "script"
           ]
@@ -887,6 +906,12 @@
             "cdn-cookieyes.com"
           ],
           "path": "^\\/.*$"
+        },
+        {
+          "path": "^\\/wp-content\\/plugins\\/cookie-law-info\\/(?:lite\\/frontend\\/js\\/script|legacy\\/public\\/js\\/cookie-law-info-public)(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
         }
       ]
     },
@@ -1170,6 +1195,133 @@
       ]
     },
     {
+      "vendor": "Digitale Smederij",
+      "product": "DigiConsent",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/\\.wh\\/ea\\/ap\\/digiconsent\\.frontend\\/ap\\.mjs$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "WebAds",
+      "product": "WebAds CMP",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "nojazz.eu"
+          ],
+          "path": "^\\/[a-z]{2}\\/client\\/[^/]+\\/init\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Osano",
+      "product": "Cookie Consent (open source)",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [],
+      "inlineLoaders": [
+        "\\bcookieconsent\\.initialise\\(\\s*\\{[\\s\\S]*?[\"']?type[\"']?\\s*:\\s*[\"']opt-(?:in|out)[\"']"
+      ]
+    },
+    {
+      "vendor": "Pandectes",
+      "product": "Pandectes GDPR Compliance",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.shopify.com"
+          ],
+          "path": "^\\/extensions\\/[^/]+\\/gdpr-cookie-consent-\\d+\\/assets\\/pandectes-[a-z-]+\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Axeptio",
+      "product": "Axeptio",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "static.axept.io"
+          ],
+          "path": "^\\/sdk\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "[\"']https:\\/\\/static\\.axept\\.io\\/sdk\\.js[\"']"
+      ]
+    },
+    {
+      "vendor": "Cookie Information",
+      "product": "Cookie Information",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "policy.app.cookieinformation.com"
+          ],
+          "path": "^\\/uc\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Enzuzo",
+      "product": "Enzuzo",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "app.enzuzo.com"
+          ],
+          "path": "^\\/scripts\\/cookiebar\\/[0-9a-f-]+$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Seneca",
+      "product": "Smartsite Cookie Policy",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/Cookie-Policy-Smartlet\\/Cookie-Policy-Smartlet-ClientData\\/Cookie-Policy-Smartlet-Script\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Adobe",
+      "product": "Magento Cookie Restriction Mode",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [],
+      "inlineLoaders": [
+        "\"isCookieRestrictionModeEnabled\"\\s*:\\s*(?:true|1)\\b"
+      ]
+    },
+    {
       "vendor": "Whitecube",
       "product": "Laravel Cookie Consent",
       "action": "another consent tool: remove it when installing the Snippet",
@@ -1191,7 +1343,7 @@
       "action": "another consent tool: remove it when installing the Snippet",
       "urls": [],
       "inlineLoaders": [
-        "^(?=[\\s\\S]*\\bgtag\\(\\s*[\"']consent[\"']\\s*,\\s*[\"']default[\"'])(?=[\\s\\S]*[\"']denied[\"'])"
+        "^(?=[\\s\\S]*(?:\\bgtag|\\bfunction\\s+([\\w$]+)\\s*\\(\\s*\\)\\s*\\{\\s*(?:window\\.)?dataLayer\\.push\\(\\s*arguments\\s*\\);?\\s*\\}[\\s\\S]*\\b\\1)\\(\\s*[\"']consent[\"']\\s*,[^,()]*?[\"']default[\"'])(?=[\\s\\S]*[\"']denied[\"'])"
       ]
     },
     {
