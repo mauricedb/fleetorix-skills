@@ -1277,6 +1277,19 @@
       ]
     },
     {
+      "vendor": "VO",
+      "product": "VO GDPR Compliance",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/wp-content\\/plugins\\/vo-gdpr-compliance\\/Assets\\/js\\/front(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "WebAds",
       "product": "WebAds CMP",
       "action": "another consent tool: remove it when installing the Snippet",
@@ -1379,6 +1392,23 @@
             "script"
           ]
         }
+      ]
+    },
+    {
+      "vendor": "Civic",
+      "product": "Cookie Control",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/(?:.*\\/)?cookieControl-\\d+(?:\\.(?:\\d+|x))*(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bCookieControl\\.load\\s*\\(",
+        "\\bcookieControl\\s*\\(\\s*\\{"
       ]
     },
     {
