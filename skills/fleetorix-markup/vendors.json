@@ -1416,6 +1416,15 @@
       ]
     },
     {
+      "vendor": "Matomo",
+      "product": "Matomo consent mode",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [],
+      "inlineLoaders": [
+        "\\b_paq\\.push\\(\\s*\\[\\s*([\"'])require(?:Cookie)?Consent\\1"
+      ]
+    },
+    {
       "vendor": "Moove Agency",
       "product": "GDPR Cookie Compliance",
       "action": "another consent tool: remove it when installing the Snippet",
