@@ -977,7 +977,7 @@
           "path": "^\\/.*$"
         },
         {
-          "path": "^\\/wp-content\\/plugins\\/cookie-law-info\\/(?:lite\\/frontend\\/js\\/script|legacy\\/public\\/js\\/cookie-law-info-public)(?:\\.min)?\\.js$",
+          "path": "^\\/(?:.*\\/)?(?:wp-content|app)\\/plugins\\/cookie-law-info\\/(?:lite\\/frontend\\/js\\/script|legacy\\/public\\/js\\/cookie-law-info-public)(?:\\.min)?\\.js$",
           "elements": [
             "script"
           ]
@@ -1152,7 +1152,7 @@
       "action": "another consent tool: remove it when installing the Snippet",
       "urls": [
         {
-          "path": "^\\/wp-content\\/plugins\\/complianz-gdpr\\/cookiebanner\\/js\\/complianz(\\.min)?\\.js$",
+          "path": "^\\/(?:.*\\/)?(?:wp-content|app)\\/plugins\\/complianz-gdpr\\/cookiebanner\\/js\\/complianz(\\.min)?\\.js$",
           "elements": [
             "script"
           ]
@@ -1165,7 +1165,7 @@
       "action": "another consent tool: remove it when installing the Snippet",
       "urls": [
         {
-          "path": "^\\/wp-content\\/plugins\\/(wpconsent-cookies-banner-privacy-suite|wpconsent-premium)\\/build\\/(frontend|consent-debug)\\.js$",
+          "path": "^\\/(?:.*\\/)?(?:wp-content|app)\\/plugins\\/(wpconsent-cookies-banner-privacy-suite|wpconsent-premium)\\/build\\/(frontend|consent-debug)\\.js$",
           "elements": [
             "script"
           ]
@@ -1282,7 +1282,7 @@
       "action": "another consent tool: remove it when installing the Snippet",
       "urls": [
         {
-          "path": "^\\/wp-content\\/plugins\\/vo-gdpr-compliance\\/Assets\\/js\\/front(?:\\.min)?\\.js$",
+          "path": "^\\/(?:.*\\/)?(?:wp-content|app)\\/plugins\\/vo-gdpr-compliance\\/Assets\\/js\\/front(?:\\.min)?\\.js$",
           "elements": [
             "script"
           ]
@@ -1412,6 +1412,90 @@
       ]
     },
     {
+      "vendor": "Primebox",
+      "product": "jQuery CookieBar",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/(?:.*\\/)?jquery\\.cookiebar(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "iprox.",
+      "product": "iPROX cookie bar",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/views\\/global\\/js\\/cookies-allowed\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Chris Wharton",
+      "product": "CookieCuttr",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/(?:.*\\/)?jquery\\.cookiecuttr(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "(?:\\$|\\bjQuery)\\.cookieCuttr\\s*\\("
+      ]
+    },
+    {
+      "vendor": "Drupal community",
+      "product": "EU Cookie Compliance",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [],
+      "inlineLoaders": [
+        "\"eu_cookie_compliance\"\\s*:\\s*\\{"
+      ]
+    },
+    {
+      "vendor": "Silktide",
+      "product": "Silktide Consent Manager",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "path": "^\\/(?:.*\\/)?silktide-consent-manager(?:\\.min)?\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ],
+      "inlineLoaders": [
+        "\\bsilktideConsentManager\\.init\\s*\\(",
+        "\\bsilktideCookieBannerManager\\.updateCookieBannerConfig\\s*\\("
+      ]
+    },
+    {
+      "vendor": "Finsweet",
+      "product": "Finsweet Cookie Consent",
+      "action": "another consent tool: remove it when installing the Snippet",
+      "urls": [
+        {
+          "hosts": [
+            "cdn.jsdelivr.net"
+          ],
+          "path": "^\\/npm\\/@finsweet\\/cookie-consent@[^/]+\\/fs-cc\\.js$",
+          "elements": [
+            "script"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "Adobe",
       "product": "Magento Cookie Restriction Mode",
       "action": "another consent tool: remove it when installing the Snippet",
@@ -1460,7 +1544,7 @@
       "action": "another consent tool: remove it when installing the Snippet",
       "urls": [
         {
-          "path": "^\\/wp-content\\/plugins\\/gdpr-cookie-compliance\\/dist\\/scripts\\/main\\.js$",
+          "path": "^\\/(?:.*\\/)?(?:wp-content|app)\\/plugins\\/gdpr-cookie-compliance\\/dist\\/scripts\\/main\\.js$",
           "elements": [
             "script"
           ]
@@ -1520,7 +1604,7 @@
       "action": "another consent tool: remove it when installing the Snippet",
       "urls": [
         {
-          "path": "^\\/wp-content\\/plugins\\/cookie-notice\\/js\\/front(\\.min)?\\.js$",
+          "path": "^\\/(?:.*\\/)?(?:wp-content|app)\\/plugins\\/cookie-notice\\/js\\/front(\\.min)?\\.js$",
           "elements": [
             "script"
           ]

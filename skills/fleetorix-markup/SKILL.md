@@ -1,6 +1,6 @@
 ---
 name: fleetorix-markup
-description: "Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts another consent tool's markup and banner tag to Fleetorix's: Cookiebot (data-cookieconsent, uc.js), CookieScript (data-cookiescript), CookieYes (data-cookieyes), OneTrust (optanon-category-, otSDKStub.js), Iubenda (_iub_cs_activate), Didomi (didomi/javascript, data-vendor), Klaro (data-name, klaroConfig), Complianz (data-cmplz-src, complianz-gdpr), WPConsent (data-wpconsent-src) and CookieFirst (data-cookiefirst-category). Use when installing or adding Fleetorix on a site, switching a site from one of these tools (CookieScript is also spelled Cookie Script) to Fleetorix or removing one, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab)."
+description: "Marks up a site's third-party scripts, iframes, images, video and audio in its own source so Fleetorix's cookie banner runs them only after consent, and converts another consent tool's markup and banner tag to Fleetorix's: Cookiebot (data-cookieconsent, uc.js), CookieScript (data-cookiescript), CookieYes (data-cookieyes), OneTrust (optanon-category-, otSDKStub.js), Iubenda (_iub_cs_activate), Didomi (didomi/javascript, data-vendor), Klaro (data-name, klaroConfig), Complianz (data-cmplz-src, complianz-gdpr), WPConsent (data-wpconsent-src), CookieFirst (data-cookiefirst-category) and Finsweet (fs-cc). Use when installing Fleetorix on a site, switching a site from one of these tools (CookieScript is also spelled Cookie Script) to Fleetorix or removing one, gating third-party scripts, embeds or tracking pixels behind cookie consent, or marking up a newly added third-party tag for Fleetorix. Without a coding agent, paste tags into the converter in the Fleetorix dashboard (Get started, then the Scripts tab)."
 ---
 
 # Fleetorix markup
@@ -40,6 +40,7 @@ A site switching to Fleetorix carries another consent tool's markup and banner t
 | Complianz    | `data-cmplz-src`, `data-src-cmplz`, `complianz-gdpr`                      | `tools/complianz.md`    |
 | WPConsent    | `data-wpconsent-src`, `data-wpconsent-category`, `wpconsent-root`         | `tools/wpconsent.md`    |
 | CookieFirst  | `data-cookiefirst-category`, `data-cookiefirst-script`, `cookiefirst.com` | `tools/cookiefirst.md`  |
+| Finsweet     | `type="fs-cc"`, `fs-cc-src`, `fs-cc-categories`, `fs-cc.js`               | `tools/finsweet.md`     |
 
 Read the file of each tool step 1 finds, and only those. A site can carry several tools, such as leftover markup of an old tool next to the live one: convert every tool's markup you find.
 
